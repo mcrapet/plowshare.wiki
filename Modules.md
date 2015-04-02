@@ -13,7 +13,7 @@ Table of content:
 * [Probing function](#wiki-probing-function)
 * [Output debug messages (stderr)](#wiki-output-debug-messages-stderr)
 * [curl API](#wiki-function-curl)
-* [Auxiliar functions](#wiki-auxiliar-functions)
+* [Auxiliar APIs](#wiki-auxiliar-functions)
 * [Module command-line switches](#wiki-module-command-line-switches)
 * [Coding rules](#wiki-coding-rules)
 * [Coding style](#wiki-coding-style)
@@ -612,9 +612,9 @@ Do not use | But use
 `basename` | `basename_file`
 `grep -o "^http://[^/]*"` | [basename_url](#wiki-function-basename_url)
 `sleep` | `wait` (must always be ORed with `return` keyword)
-`grep` or `grep -q` | [match and matchi](#wiki-functions-match-and-matchi)
-`sed`, `awk`, `perl` | `parse`, `parse_all`, `parse_quiet` or `replace_all`, `replace`
-`head -n1`, `tail -n1` | [first_line](#wiki-first_line), `last_line`
+`grep`, `grep -i`, `grep -q` | [match and matchi](#wiki-functions-match-and-matchi)
+`sed`, `awk`, `perl` | [parse, parse_all, parse_quiet](#wiki-functions-parse-parse_all-parse_quiet-parse_all_quiet`) or `replace_all`, `replace`
+`head -n1`, `tail -n1` | [first_line](#wiki-function-first_line), `last_line`
 `mktemp`, `tempfile` | `create_tempfile`
 `tr '[A-Z]' '[a-z]'` | `lowercase`
 `tr '[a-z]' '[A-Z]'` | `uppercase`
@@ -927,7 +927,8 @@ To get the file ID that belongs to a known URL you can use:
 FILE_ID=$(echo "$PAGE" | parse "$URL" '^\(.*\)$' -1 | parse_form_input_by_name 'file_id') || return
 ```
 
-First retrieve the whole line that is directly before the one containing the known URL. Then parse the file ID with one of plowshare's form parsing functions (see below [#Parsing_HTML_forms:_parse_form_*]([:digit:]]\+\)')).
+First retrieve the whole line that is directly before the one containing the known URL. Then parse the file ID with one of plowshare's form parsing functions
+(see below [Parsing HTML forms](#wiki-parsing-html-forms-parse_form)).
 
 ### Function: `basename_url`
 
@@ -1070,7 +1071,7 @@ Have a look at `divshare` module:
 FILE_NAME=$(curl -I "$FILE_URL" | grep_http_header_content_disposition) || return
 ```
 
-Before `plowdown` core script make the *final* **HTTP GET request**, module is doing a **HTTP HEAD request** in order to parse attachment header and get filename.
+Before `plowdown` core script make the *final* HTTP GET request, module is doing a HTTP HEAD request in order to parse attachment header and get filename.
 
 ```
 $ curl -I http://p123.share-site.com/download/dl.php?id=123456456
@@ -1091,7 +1092,7 @@ Content-Type: application/octet-stream
 
 Notice that some sharing sites does not an allow **HTTP HEAD requests**. Restricting web server is maybe a security concern?
 
-There is a possible workaround: HTTP 1.1 protocol allow to make to **HTTP GET request** and specify a byte range.
+There is a possible workaround: HTTP 1.1 protocol allow to make to HTTP GET request and specify a byte range.
 
 ```sh
 FILE_NAME=$(curl -i -r 0-99 "$FILE_URL" | grep_http_header_content_disposition) || return
@@ -1279,7 +1280,7 @@ Name | Usage example
 
 You are strongly encouraged to append regular `|| return` error handling.
 
-**Note**: `grep_form_by_order` can take a negative index (as argument `$2`). Get last form of page with `-1`. Giving 0 or null string will default to 1.
+**Note**: `grep_form_by_order` can take a negative index (as argument `$2`). Get last form of page with -1. Giving 0 or null string will default to 1.
 
 **Tip**: On some websites HTML data contain commented HTML or JS code. It can sometimes be useful to strip HTML comments. There is a function doing this named `strip_html_comments` (input data on `stdin`, filtered data on `stdout`).
 
@@ -1832,7 +1833,7 @@ test "$FILE_URL" || { log_error "location not found"; return $ERR_FATAL; }
 ```
 
 should be written:
-```
+```sh
 if test "$FILE_URL"; then
     log_error "location not found"
     return $ERR_FATAL
@@ -1840,19 +1841,19 @@ fi
 ```
 
 3a. In comment, insert a space character of `#` symbol
-```
+```sh
 #get id of file                  (wrong)
 # Get id of file                 (right)
 ```
 
 3b. Avoid meaningless comments
-```
+```sh
 # wait 15 seconds
 wait 15 seconds || return
 ```
 
 4. Proper indentation on continued lines
-```
+```sh
 HTML=$(curl -b "$COOKIE_FILE" 'http://www.foo.bar/long...url...') \
 || return
 ```
@@ -1894,34 +1895,7 @@ Test and retest your module. Little check-list of possible cases:
 Other concerns:
 - Check for geographical location aware sites, it can affect url TLD
 - Don't send incomplete script or nearly-working stuff.
-- Don't use illegal or patented content, if you want to make some test, use material here: [http://www.thinkbroadband.com/download.html].
-
-== Send your contribution ==
-
-Create a patch file (`git diff` or `diff -u`, ...) and create a new issue.
-If you contribute to several modules, make several patches, in order to ease integration to main line.
-
-Commit message should have the following standard format:
-
-```
-module_name: one-line summary
-
-Message body. Describe as much as possible your changeset.
-```
-
-If possible, be more precise in the first line et add matter in parentheses.
-
-For example:
-
-```
-mediafire (download): add password link support
-```
-
-```
-rapidshare (upload): fix account support
-```
-
-As pointed out [here](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html), use present tense:  "Fix bug" and not "Fixed bug".
+- Don't use illegal or patented content, if you want to make some test, use material [here](http://www.thinkbroadband.com/download.html).
 
 ## External documentation
 
