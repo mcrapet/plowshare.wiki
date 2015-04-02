@@ -4,6 +4,22 @@
 
 Some hosters are exporting a public API (formalized way for downloading or uploading), if it is available, it can save you lots of time calling this API, instead of *simulating* a web browser. For example: [HotFile](http://api.hotfile.com/).
 
+Table of content:
+* [Script template](#wiki-script-template)
+* [Downloading function](#wiki-downloading-function)
+* [Uploading function](#wiki-uploading-function)
+* [Deleting function](#wiki-deleting-function)
+* [Listing function](#wiki-listing-function)
+* [Probing function](#wiki-probing-function)
+* [Output debug messages (stderr)](#wiki-output-debug-messages-stderr)
+* [curl API](#wiki-function-curl)
+* [Auxiliar functions](#wiki-auxiliar-functions)
+* [Module command-line switches](#wiki-module-command-line-switches)
+* [Coding rules](#wiki-coding-rules)
+* [Coding style](#wiki-coding-style)
+* [Testing](#wiki-testing)
+* [External documentation](#wiki-external-documentation)
+
 ## Script template
 
 Each module implements services for one sharing site:
@@ -446,7 +462,7 @@ You can use `-v`*N* command line option switch to change debug verbosity.
 
 **Note**: An intermediate verbosity level exists: `log_notice()`, it is reserved to core functions, do not use it inside modules.
 
-## curl function
+## Function: `curl`
 
 This is probably the most important command in *plowshare* API set. This wrapper function is calling curl *real* binary (let's call it **true-curl**)
 
@@ -594,21 +610,20 @@ You can see a full list of *plowshare* public API [[here|API]].
 Do not use | But use
 ---------- | -------
 `basename` | `basename_file`
-`grep -o "^http://[^/]*"` |  `basename_url` (see examples below)
+`grep -o "^http://[^/]*"` | [basename_url](#wiki-function-basename_url)
 `sleep` | `wait` (must always be ORed with `return` keyword)
-`grep` or `grep -q` | `match`
-`grep -i` or `grep -iq` | `matchi`
+`grep` or `grep -q` | [match and matchi](#wiki-functions-match-and-matchi)
 `sed`, `awk`, `perl` | `parse`, `parse_all`, `parse_quiet` or `replace_all`, `replace`
-`head -n1`, `tail -n1` | `first_line`, `last_line`
+`head -n1`, `tail -n1` | [first_line](#wiki-first_line), `last_line`
 `mktemp`, `tempfile` | `create_tempfile`
 `tr '[A-Z]' '[a-z]'` | `lowercase`
 `tr '[a-z]' '[A-Z]'` | `uppercase`
 `sed` ... | `strip` (delete leading and trailing spaces, tabs), `delete_last_line`
-`js` | `detect_javascript` and [javascript](wiki-function-javascript)
+`js` | `detect_javascript` and [javascript](#wiki-function-javascript)
 `stat -c %s` | `get_filesize`
 `$RANDOM` or `$$` | `random`
 `md5sum` | `md5` or `md5_file`
-`wget` | `curl`
+`wget` | [curl](#wiki-function-curl)
 
 Goal here, is not calling non portable commands in modules.
 
@@ -968,7 +983,7 @@ fi
 ### Functions: `grep_http_header_location`, `grep_http_header_location_quiet`
 
 Argument:
- - `stdin`: data (HTTP headers)
+- `stdin`: data (HTTP headers)
 
 Result:
 - `$?`: 0 on success or `$ERR_FATAL` (non matching or empty string)
