@@ -40,20 +40,20 @@ MODULE_XXX_LIST_HAS_SUBFOLDERS
 MODULE_XXX_PROBE_OPTIONS
 ```
 
-Where `XXX` is the name of module (uppercase). No other global variable declaration is allowed.
+Where *XXX* is the name of module (uppercase). No other global variable declaration is allowed.
 
 Module must export one to five entries point:
-  - `xxx_download()`
-  - `xxx_upload()`
-  - `xxx_delete()`
-  - `xxx_list()`
-  - `xxx_probe()`
+- `xxx_download()`
+- `xxx_upload()`
+- `xxx_delete()`
+- `xxx_list()`
+- `xxx_probe()`
 
 ## Downloading function
 
 Prototype is:
 
-```
+```sh
 xxx_download() {
     local -r COOKIE_FILE=$1
     local -r URL=$2
@@ -75,7 +75,7 @@ Arguments:
 
 When a link is correct, function should return `0` and echo one or two arguments, corresponding to file URL and filename:
 
-```
+```sh
 echo "$FILE_URL"
 echo "$FILENAME"
 ```
@@ -122,7 +122,7 @@ Additional error codes (returned by *plowdown* only, module download function **
 
 Prototype is:
 
-```
+```sh
 xxx_upload() {
     local -r COOKIE_FILE=$1
     local -r FILE=$2
@@ -137,9 +137,9 @@ xxx_upload() {
 ```
 
 Notes:
- - *xxx* is the name of the plugin: `src/modules/xxx.sh`.
- - *xxx* must not contain points, use underscores instead.
- - Use `curl_with_log` function only one time for the file upload (it's quite conveniant to see progress), otherwise use simply `curl`.
+- *xxx* is the name of the plugin: `src/modules/xxx.sh`.
+- *xxx* must not contain points, use underscores instead.
+- Use `curl_with_log` function only one time for the file upload (it's quite conveniant to see progress), otherwise use simply `curl`.
 
 Arguments:
  - `$1`: cookie file (empty content at start, use it with curl)
@@ -587,7 +587,7 @@ RESULT=$(curl --get -d 'X-Progress-ID=12345' -d 'premium=1' "$URL") || return
 
 ## Auxiliar functions
 
-You can see a full list of *plowshare* public API on [[API]] wiki page.
+You can see a full list of *plowshare* public API [[here|API]].
 
 `core.sh` script provides usual auxiliar functions.
 
@@ -603,8 +603,8 @@ Do not use | But use
 `mktemp`, `tempfile` | `create_tempfile`
 `tr '[A-Z]' '[a-z]'` | `lowercase`
 `tr '[a-z]' '[A-Z]'` | `uppercase`
-`sed ...` | `strip` (delete leading and trailing spaces, tabs), `delete_last_line`
-`js` | `detect_javascript` and `javascript`
+`sed` ... | `strip` (delete leading and trailing spaces, tabs), `delete_last_line`
+`js` | `detect_javascript` and [javascript](wiki-function-javascript)
 `stat -c %s` | `get_filesize`
 `$RANDOM` or `$$` | `random`
 `md5sum` | `md5` or `md5_file`
@@ -616,7 +616,7 @@ Goal here, is not calling non portable commands in modules.
 
 Arguments:
 - `$1`: (optional): how many head lines to take (default is 1). This must be a strictly positive integer.
-- stdin: input data (multiline text)
+- `stdin`: input data (multiline text)
 
 Results:
 - `$?`: `0` on success or `$ERR_FATAL` (bad argument)
@@ -643,7 +643,7 @@ line c
 
 Arguments:
 - `$1`: (optional): how many head lines to delete (default is 1). This must be a strictly positive integer.
-- stdin: input data (multiline text)
+- `stdin`: input data (multiline text)
 
 Results:
 - `$?`: `0` on success or `$ERR_FATAL` (bad argument)
@@ -678,7 +678,7 @@ Arguments:
 - `$3`: string to post (can contain keywords: `$USER` and `$PASSWORD`)
 - `$4`: URL
 - `$5..$n` (optional): Additional curl arguments
-- stdin: input data (text)
+- `stdin`: input data (text)
 
 Example:
 ```sh
@@ -806,11 +806,11 @@ Arguments:
 - `$1`: filter regexp (lines to stop; `.` or empty to stop on every line)
 - `$2`: parse regexp (enclose with \( \) to retrieve match)
 - `$3` (optional): number of line to skip (default is 0)
-- stdin: input data (text)
+- `stdin`: input data (text)
 
 Results:
 - `$?`: `0` on success or `$ERR_FATAL` (non matching or empty result)
-- stdout: parsed content (non null string)
+- `stdout:` parsed content (non null string)
 
 Regexp are basic posix ([BRE syntax](http://pubs.opengroup.org/onlinepubs/007904875/basedefs/xbd_chap09.html#tag_09_03)). Reserved characters (to escape) are: `. * [ ] $ ^ \`.
 
@@ -865,7 +865,8 @@ Typical use:
 WAIT_TIME=$(echo "$HTML_PAGE" | parse '^[[:space:]]*count=' "count=\([[:digit:]]\+\);") || return
 ```
 
-**Note**: Don't use these functions for HTML parsing. Consider using `parse_tag` and `parse_attr` functions family (see below [#Parsing_HTML_markers] and [#Parsing_HTML_attributes]).
+**Note**: Don't use these functions for HTML parsing. Consider using `parse_tag` and `parse_attr` functions family 
+(see below [Parsing HTML markers](#wiki-parsing-html-markers) and [Parsing HTML attributes](#wiki-parsing-html-attributes)).
 
 #### Non zero offset
 
@@ -922,7 +923,7 @@ Argument:
 
 Result:
 - `$?`: always 0
-- stdout: basename of URL (if possible) or the same input argument
+- `stdout:` basename of URL (if possible) or the same input argument
 
 ```sh
 A=$(basename_url 'http://code.google.com/p/plowshare/wiki/NewModules'
@@ -967,11 +968,11 @@ fi
 ### Functions: `grep_http_header_location`, `grep_http_header_location_quiet`
 
 Argument:
- - stdin: data (HTTP headers)
+ - `stdin`: data (HTTP headers)
 
 Result:
 - `$?`: 0 on success or `$ERR_FATAL` (non matching or empty string)
-- stdout: parsed header (non null string)
+- `stdout`: parsed header (non null string)
 
 If you think you reached the *final* url (let's call it `$FINAL_URL`) for download, and when you *curl* it (with `-I/--head` option), you got some `HTTP` answer like this:
 
@@ -1031,11 +1032,11 @@ if [ -z "$FILE_URL" ]; then
 ### Function: `grep_http_header_content_disposition`
 
 Argument:
-- stdin: data (HTTP headers)
+- `stdin`: data (HTTP headers)
 
 Result:
 - `$?`: 0 on success or `$ERR_FATAL` (non matching or empty string)
-- stdout: parsed filename (non null string)
+- `stdout`: parsed filename (non null string)
 
 Sharing websites often return their files as an attachment. *curl* doesn't care about `Content-Disposition:`. So, it will not parse this HTTP header but keeps url as name reference (see `-O` option documentation).
 
@@ -1088,11 +1089,11 @@ This is not very classy, but this can work, except if sharing site only allow **
 Retrieve a specific HTTP header.
 
 Argument:
-- stdin: data (HTTP headers)
+- `stdin`: data (HTTP headers)
 
 Result:
 - `$?`: 0 on success or `$ERR_FATAL` (non matching or empty string)
-- stdout: parsed content (non null string)
+- `stdout:` parsed content (non null string)
 
 Name | HTTP header
 ---- | -----------
@@ -1118,11 +1119,11 @@ Connection: keep-alive
 
 Arguments:
 - `$1`: entry name
-- stdin: data (netscape/mozilla cookie file format)
+- `stdin`: data (netscape/mozilla cookie file format)
 
 Result:
 - `$?`: 0 on success or `$ERR_FATAL` (non matching or empty string)
-- stdout: parsed content (non null string)
+- `stdout:` parsed content (non null string)
 
 This is often used to get account settings. Sometimes, for premium account, remote site adds an extra key in cookie file. So it can be convenient to differ free account from premium account.
 
@@ -1149,13 +1150,14 @@ fi
 Arguments:
  - `$1` (optional): filtering regexp.
  - `$2`: tag name. This is case sensitive.
- - stdin: data (HTML, XML)
+ - `stdin`: data (HTML, XML)
 
 Result:
  - `$?`: 0 on success or `$ERR_FATAL` (non matching or empty marker)
- - stdout: parsed content (non null string)
+ - `stdout:` parsed content (non null string)
 
 Name | Usage example
+---- | -------------
 `parse_tag` | T=$(echo "$LINE" | parse_tag title)
 `parse_tag_quiet` | Same as `parse_tag` but don't print on parsing error
 `parse_all_tag` | n/a
@@ -1184,20 +1186,21 @@ WAIT_MSG='<span id="foo">Wait <span id="bar">30</span> seconds</span>'
 WAIT_TIME=$(echo "$WAIT_MSG" | parse_tag span) || return    # 30
 ```
 
-**Note**: `"parse_tag b"` is equivalent to `"parse_tag . b"` and `"parse_tag b b"`.
+**Note**: `parse_tag b` is equivalent to `parse_tag . b` and `parse_tag b b`.
 
 ### Parsing HTML attributes
 
 Arguments:
 - `$1` (optional): filtering regexp.
 - `$2`: attribute name
-- stdin: data (HTML, XML)
+- `stdin`: data (HTML, XML)
 
 Result:
 - `$?`: 0 on success or `$ERR_FATAL` (non matching or empty attribute)
-- stdout: parsed content (non null string)
+- `stdout:` parsed content (non null string)
 
 Name | Usage example
+---- | -------------
 `parse_attr` | `LINK=$(echo "$IMG" | parse_attr 'img' 'href')`
 `parse_attr_quiet` | Same as `parse_attr` but don't print on parsing error
 `parse_all_attr` | `LINKS=$(echo "$PAGE" | parse_all_attr 'Link_[[:digit:]]' 'href')`
@@ -1235,7 +1238,7 @@ IMG='<img href="http://foo.com/bar.jpg" id = image_id>'
 ID=$(echo "$IMG" | parse_attr 'id') || return
 ```
 
-**Note**: `"parse_attr b"` is equivalent to `"parse_attr . b"` and `"parse_attr b b"`.
+**Note**: `parse_attr b` is equivalent to `parse_attr . b` and `parse_attr b b`.
 
 Some websites return page as a single big line of HTML (without any EOL). As `parse_xxx` functions are per-line oriented, proper parsing can be difficult. Two functions exist:
 `break_html_lines` and `break_html_lines_alt` (more aggressive) to split single line HTML.
@@ -1247,13 +1250,14 @@ There are 3 helper functions.
 Arguments:
 - `$1`: input (X)HTML data
 - `$2`: 1-based index or string
-- stdin: data (HTML, XML)
+- `stdin`: data (HTML, XML)
 
 Result:
 - `$?`: 0 on success or `$ERR_FATAL` (non matching or no such form)
-- stdout: parsed content (non null string)
+- `stdout:` parsed content (non null string)
 
 Name | Usage example
+---- | -------------
 `grep_form_by_order` | `FORM_HTML=$(grep_form_by_name "$PAGE" 2)`
 `grep_form_by_name` |  `FORM_HTML=$(grep_form_by_name "$PAGE" 'named_form')`
 `grep_form_by_id` | `FORM_HTML=$(grep_form_by_name "$PAGE" 'id_form')`
@@ -1269,6 +1273,7 @@ You are strongly encouraged to append regular `|| return` error handling.
 As other `parse` functions, input argument is through stdin.
 
 Name | Usage example
+---- | -------------
 `parse_form_action` | `ACTION=$(echo "$FORM_HTML" | parse_form_action)`
 `parse_form_input_by_id` | `VALUE=$(echo "$FORM_HTML" | parse_form_input_by_id 'label')`
 `parse_form_input_by_name` | `VALUE=$(echo "$FORM_HTML" | parse_form_input_by_name 'login')`
@@ -1295,7 +1300,7 @@ FORM_SID=$(echo "$FORM_HTML" | parse_form_input_by_id_quiet 'sid')
 
 `core.sh` script provides some functions.
 
-#### `captcha_process`
+#### Function: `captcha_process`
 
 Captchas are solved using `--captchamethod` command line option (in plowdown, plowup and plowdel). If not defined, it is autodetected (look for an image viewer and prompt for answer).
 
@@ -1326,7 +1331,7 @@ rm -f "$CAPTCHA_IMG"
 
 **Note**: If something goes wrong (`$?` is not 0), argument image file is deleted.
 
-#### `recaptcha_process`
+#### Function: `recaptcha_process`
 
 Argument:
 - `$1`: site key
@@ -1344,7 +1349,7 @@ WCI=$(recaptcha_process $PUBKEY) || return
 { read WORD; read CHALLENGE; read ID; } <<< "$WCI"
 ```
 
-#### `solvemedia_captcha_process`
+#### Function: `solvemedia_captcha_process`
 
 Argument:
 - `$1`: site key
@@ -1380,7 +1385,7 @@ log_debug "correct captcha"
 ### JSON parsing
 
 Stands for `JavaScript Object Notation`.
-Official format standard: [http://www.ietf.org/rfc/rfc4627 RFC4627](http://...]).
+Official format standard is [RFC4627](http://www.ietf.org/rfc/rfc4627).
 
 If you know nothing about [JSON](http://www.json.org/), try this:
 ```
@@ -1394,11 +1399,11 @@ Simple and limited JSON parsing. `sed` command in internally used here. This is 
 Arguments:
 - `$1`: variable name (string)
 - `$2` (optional): preprocess option. Accepted values are: `join` and `split`.
-- stdin: input JSON data
+- `stdin`: input JSON data
 
 Results:
 - `$?`: `0` on success or `$ERR_FATAL` (non matching or empty result)
-- stdout: parsed content (non null string)
+- `stdout:` parsed content (non null string)
 
 Important notes:
 - Single line parsing oriented (user should strip newlines first): no tree model
@@ -1452,7 +1457,7 @@ log_debug "ok answer..."
 ### Function `javascript`
 
 Arguments:
-- stdin: input JavaScript code
+- `stdin`: input JavaScript code
 
 Results:
 - `$?`: `0` on success or `$ERR_FATAL` (js error)
@@ -1541,7 +1546,7 @@ NOMD5,,nomd5,,Disable md5 authentication (use plain text)
 
 Ask for password if not supplied:
 
-```
+```sh
 log_debug "File is password protected"
 if [ -z "$LINK_PASSWORD" ]; then
     LINK_PASSWORD=$(prompt_for_password) || return
@@ -1565,6 +1570,7 @@ ADMIN_CODE,,admin-code,s=ADMIN_CODE,Admin code (used for file deletion)
 ### Argument types
 
 Name | Description
+---- | -----------
 a | Authentication string (`user:password` or `user`)
 n | Positive integer (>0)
 N | Positive integer or zero (>=0)
@@ -1578,6 +1584,7 @@ f | Filename (with read access)
 Reserved argument types (should not be used in modules):
 
 Name | Description
+---- | -----------
 c | Choice list (argument must match a string)
 C | Same as `c` type, but empty string is allowed
 r | Speed rate. Allowed suffixes: `Ki`, `K`, `k`, `Mi`, `M`, `m`.
@@ -1588,7 +1595,7 @@ D | Directory (with write access)
 ### Example 2
 
 Assuming module source contains:
-```
+```sh
 MODULE_XXX_UPLOAD_OPTIONS="
 INCLUDE,,include,l=LIST,Provide list of host site (comma separated)"
 ```
@@ -1600,7 +1607,7 @@ $ plowup xxx --include 'first, second,thir d' myfile.foo
 
 `xxx_upload` will be called with the environment variable defined:
 
-```
+```sh
 # This is an array
 INCLUDE=( 'first' 'second' 'thir d')
 ```
@@ -1608,13 +1615,13 @@ INCLUDE=( 'first' 'second' 'thir d')
 ### Guidelines
 
 - Consider module option variables (`AUTH`, `LINK_PASSWORD`, ...) as read only, don't reassign them.
-- Because of command-line parsing, modules options with the same name must have the same argument type, this is important. For example: if *module1* has an option `--useapi` with type `"s"` (non empty string), *module2* can't have option `--useapi` with type `"n"` (positive integer).
+- Because of command-line parsing, modules options with the same name must have the same argument type, this is important. For example: if *module1* has an option `--useapi` with type `s` (non empty string), *module2* can't have option `--useapi` with type `n` (positive integer).
 
 ## Coding rules
 
 ### Bash pitfall: quote variable when it contains several lines
 
-```
+```sh
 WAIT_TIME=$(echo $WAIT_HTML | parse 'foo' '.. \(...\) ..')
 ```
 
@@ -1742,12 +1749,12 @@ Things to take care or avoid in your module functions:
 - no `awk` invocation
 - no `xargs` invocation
 - no `grep -v` (invert match) invocation
-- no `wc` invocation (`wc -c` can be easily replaced with bash internal string manipulation, [example](http://code.google.com/p/plowshare/source/detail?r=464d9231a11d7e0dbf4eddbe161d6841d610c568))
-- no infinite loops like `"while true;"` or `"while :;"`.
+- no `wc` invocation (`wc -c` can be easily replaced with bash internal string manipulation)
+- no infinite loops like `while true;` or `while :;`.
 - no `tr -d`, try using bash internal replacement. For example: `${MYSTRING//$'\n'}` or `replace_all` for multiline content.
 
 Bash specific construct to avoid:
-- no bash regexp: `[=~ ]]([)` (requires bash >=3.0). This is an historic choice not using it. Behavior has changed (see E14 in [bash FAQ](http://tiswww.case.edu/php/chet/bash/FAQ)).
+- no bash regexp: `[[ =~ ]]` (requires bash >=3.0). This is an historic choice not using it. Behavior has changed (see E14 in [bash FAQ](http://tiswww.case.edu/php/chet/bash/FAQ)).
 - no `+=` string (or array) concatenation operator (requires bash >=3.1)
 - no for loop expand sequence: `for i in {1..10} ; do ... ; done` (requires bash >=3.0). You can use `seq` instead.
 - no `printf -v` (requires bash >=3.1).
@@ -1899,7 +1906,7 @@ mediafire (download): add password link support
 rapidshare (upload): fix account support
 ```
 
-As pointed out [http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html here], use present tense:  "Fix bug" and not "Fixed bug".
+As pointed out [here](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html), use present tense:  "Fix bug" and not "Fixed bug".
 
 ## External documentation
 
