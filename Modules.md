@@ -613,7 +613,7 @@ Do not use | But use
 `grep -o "^http://[^/]*"` | [basename_url](#wiki-function-basename_url)
 `sleep` | `wait` (must always be ORed with `return` keyword)
 `grep`, `grep -i`, `grep -q` | [match and matchi](#wiki-functions-match-and-matchi)
-`sed`, `awk`, `perl` | [parse, parse_all, parse_quiet](#wiki-functions-parse-parse_all-parse_quiet-parse_all_quiet`) or `replace_all`, `replace`
+`sed`, `awk`, `perl` | [parse_*](#wiki-functions-parse-parse_all-parse_quiet-parse_all_quiet) or `replace_all`, `replace`
 `head -n1`, `tail -n1` | [first_line](#wiki-function-first_line), `last_line`
 `mktemp`, `tempfile` | `create_tempfile`
 `tr '[A-Z]' '[a-z]'` | `lowercase`
@@ -907,7 +907,7 @@ function js_fff() {
 ```
 
 Get URL with:
-```
+```sh
 DL_LINK=$(echo "$PAGE" | parse 'js_fff' '"\([^"]\+\)";' 1) || return
 ```
 
@@ -923,12 +923,12 @@ Example 3 (negative offset):
 ```
 
 To get the file ID that belongs to a known URL you can use:
-```
+```sh
 FILE_ID=$(echo "$PAGE" | parse "$URL" '^\(.*\)$' -1 | parse_form_input_by_name 'file_id') || return
 ```
 
 First retrieve the whole line that is directly before the one containing the known URL. Then parse the file ID with one of plowshare's form parsing functions
-(see below [Parsing HTML forms](#wiki-parsing-html-forms-parse_form)).
+(see below [Parsing HTML forms](#wiki-parsing-html-forms-parse_form_)).
 
 ### Function: `basename_url`
 
@@ -1007,7 +1007,7 @@ Server: Apache
 
 Use `grep_http_header_location` to deal with this redirection. Have a look at `sendspace` module:
 
-```
+```sh
 HOST=$(basename_url "$FINAL_URL")
 PATH=$(curl -I "$FINAL_URL" | grep_http_header_location) || return
 echo "${HOST}${PATH}"
@@ -1056,7 +1056,7 @@ Result:
 
 Sharing websites often return their files as an attachment. *curl* doesn't care about `Content-Disposition:`. So, it will not parse this HTTP header but keeps url as name reference (see `-O` option documentation).
 
-```
+```sh
 $ curl http://p123.share-site.com/download/dl.php?id=123456456
 # saved filename will be: "dl.php?id=123456456"
 ```
@@ -1196,7 +1196,7 @@ LINE='... <b></b> ...'
 CONTENT=$(echo "$LINE" | parse_tag b) || return             # error, return called
 ```
 
-```
+```sh
 # Nested elements: take the deepest one!
 WAIT_MSG='<span id="foo">Wait <span id="bar">30</span> seconds</span>'
 WAIT_TIME=$(echo "$WAIT_MSG" | parse_tag span) || return    # 30
@@ -1304,12 +1304,13 @@ FORM_URL=$(grep_form_by_order "$HTML_PAGE" 1 | parse_form_action) || return
 
 **Note**: `parse_form_input_by_id_quiet`, `parse_form_input_by_name_quiet` and  `parse_form_input_by_type_quiet`  are available.
 
-Like other `*_quiet` functions, there's not error message and do always return 0.
+Like other `*_quiet` functions, there's no error message and do always return 0.
 You generally use them when you want to parse a html form field with possible empty value. For example:
 
 ```
 FORM_SID=$(echo "$FORM_HTML" | parse_form_input_by_id_quiet 'sid')
-# $FORM_SID can be 0 for anonymous users and it can be defined (non empty) for account user.
+# $FORM_SID can be empty for anonymous users and it can be defined
+# (non empty: session id defined) for account user.
 ```
 
 ### Captcha helper functions
@@ -1400,7 +1401,7 @@ log_debug "correct captcha"
 
 ### JSON parsing
 
-Stands for `JavaScript Object Notation`.
+Stands for *JavaScript Object Notation*.
 Official format standard is [RFC4627](http://www.ietf.org/rfc/rfc4627).
 
 If you know nothing about [JSON](http://www.json.org/), try this:
@@ -1424,7 +1425,7 @@ Results:
 Important notes:
 - Single line parsing oriented (user should strip newlines first): no tree model
 - Array and Object types: basic poor support (depth 1 without complex types)
-- String type: no support for escaped unicode characters (`\uXXXX`)
+- String type: no support for escaped unicode characters (`\uXXXX`) but two-character escaped sequences are handled (for exemple: `\t`)
 - No non standard C/C++ comments handling (like in [JSONP](http://en.wikipedia.org/wiki/JSONP))
 - If several entries exist on same line: **last occurrence is taken** (lile `parse_attr`), but: consider precedence (order of priority): number, boolean/empty, string.
 - If several entries exist on different lines: all are returned (it's a `parse_all_json`)
@@ -1487,7 +1488,7 @@ log_debug "result: '$RESULT'"
 ```
 
 Modules using javascript function need to add on top the module function (for example `zippyshare_download`) this line:
-```
+```sh
 detect_javascript || return
 ```
 
@@ -1643,7 +1644,7 @@ WAIT_TIME=$(echo $WAIT_HTML | parse 'foo' '.. \(...\) ..')
 
 Won't give you expected answer if `$WAIT_HTML` is multiline (which is most of the time the case).
 You should write instead:
-```
+```sh
 WAIT_TIME=$(echo "$WAIT_HTML" | parse 'foo' '.. \(...\) ..')
 ```
 
@@ -1665,7 +1666,7 @@ More information about [word splitting](http://mywiki.wooledge.org/WordSplitting
 ### Bash pitfall: no `local` keyword with `|| return`
 
 Unfortunately, this is not correct:
-```
+```sh
 local HTML_PAGE=$(curl "$URL") || return
 ```
 
@@ -1680,7 +1681,7 @@ is correct.
 
 ### Bash pitfall: avoid single statement `"&& ||"` test
 
-```
+```sh
 $ set -- test
 $ [ -z "$1" ] && echo empty || echo nonempty
 nonempty
@@ -1689,7 +1690,7 @@ $ [ -z "$1" ] && echo empty || echo nonempty
 empty
 ```
 
-```
+```sh
 $ set -- test
 $ [ -z "$1" ] || echo nonempty && echo empty
 nonempty
@@ -1700,7 +1701,7 @@ empty
 ```
 
 Looks like `"&& ||"` is better than `"|| &&"`. But imagine that `echo empty` does not return `$?=0`:
-```
+```sh
 $ set --
 $ [ -z "$1" ] && echo empty; false || echo nonempty
 empty
@@ -1708,7 +1709,7 @@ nonempty
 ```
 
 Finally, classic if/then/else/fi is not so bad!
-```
+```sh
 if [ -z "$1"]; then
     echo empty
 else
@@ -1722,7 +1723,7 @@ See also [shellcheck.net note](https://github.com/koalaman/shellcheck/wiki/SC201
 
 Don't put '&&' test as last statement of a function. For example:
 
-```
+```sh
 myhoster_upload() {
   ...
 
@@ -1736,7 +1737,7 @@ But if `$PUBLIC_FILE` is empty, `echo` is not performed (as wished) and `myhoste
 
 So prefer this:
 
-```
+```sh
 myhoster_upload() {
   ...
 
@@ -1747,7 +1748,7 @@ myhoster_upload() {
 
 A paranoid version:
 
-```
+```sh
 myhoster_upload() {
   ...
 
@@ -1778,7 +1779,7 @@ Bash specific construct to avoid:
 BSD specific pitfalls:
 
 - `base64 -d` is a GNU coreutils only short option. Use `base64 --decode` instead.
-- `BSD sed` has less feature than `GNU sed` (can't use `\?` or `\r` for example). Try to use `parse_*` functions instead.
+- `BSD sed` has less feature than `GNU sed` (can't use `\?` or `\r` for example). Try to use [parse_*](#wiki-functions-parse-parse_all-parse_quiet-parse_all_quiet) functions instead.
 - `stat -c` is only available on GNU. Use `ls` instead.
 - `readlink -f` is only available on GNU.
 
@@ -1808,7 +1809,7 @@ It's because we want to be portable as much as possible. We loose flexibility, b
 ### General Rules
 
 - GPL-compatible license.
-- No tabs, use 4 spaces. Also use 4 spaces after splitted `"\"` lines
+- No tabs, use 4 spaces. Also use 4 spaces after splitted `\` lines
 - Line lengths should stay within 80 columns.
 - Comments (like ruby) are written in english. No extra empty line before function declaration. No boxes or ascii art stuff.
 - Always declare (with `local` keyword) variables you are using.
@@ -1828,7 +1829,7 @@ It's because we want to be portable as much as possible. We loose flexibility, b
 
 2. Restrict usage of curly braces:
 
-```
+```sh
 test "$FILE_URL" || { log_error "location not found"; return $ERR_FATAL; }
 ```
 
@@ -1860,7 +1861,7 @@ HTML=$(curl -b "$COOKIE_FILE" 'http://www.foo.bar/long...url...') \
 
 should be written:
 
-```
+```sh
 HTML=$(curl -b "$COOKIE_FILE" \
     'http://www.foo.bar/long...url...') || return
 ```
@@ -1868,16 +1869,16 @@ HTML=$(curl -b "$COOKIE_FILE" \
 5. Simple quote strings as much as possible
 If there is no variable referencing of course!
 
-```
-local BASE_URL="http://shareme.com"        (wrong)
-local BASE_URL='http://shareme.com'        (right)
+```sh
+local BASE_URL="http://shareme.com"        # wrong
+local BASE_URL='http://shareme.com'        # right
 ```
 
 6. Don't quote unless required
 
-```
-return "$ERR_LINK_TEMP_UNAVAILABLE"         (wrong)
-return $ERR_LINK_TEMP_UNAVAILABLE           (right)
+```sh
+return "$ERR_LINK_TEMP_UNAVAILABLE"         # wrong
+return $ERR_LINK_TEMP_UNAVAILABLE           # right
 ```
 
 ## Testing
