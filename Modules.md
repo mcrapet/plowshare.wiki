@@ -388,12 +388,12 @@ Arguments:
 
 ### Capabilities
 
-- **c**: link is alive
+- **c**: link is alive (usually: `0` for ok or `$ERR_LINK_DEAD` ko, see below for details)
 - **f**: file name
 - **i**: fileid (usually included in url)
 - **s**: file size (in bytes, no prefix/suffix). Use `translate_size` helper function for converting if necessary.
 - **h**: file hash (`md5`, `sha1`,.. hexstring format). If several algorithms are available, always use the longest digest (for example: `sha1` is preferred to `md5`).
-- **t**: file timestamp (unspecific time format)
+- **t**: file timestamp (unspecified time format)
 - **v**: refactored file url (can be different from input url, for example short hostname or https redirections)
 
 Of course depending hosters, this is not always possible to get access to these information.
@@ -470,7 +470,8 @@ Arguments:
 - `$1` ... `$n` : **true-curl** command-line arguments
 - `$?`: `0` for success or `$ERR_NETWORK`, `$ERR_SYSTEM`
 
-**Note**: `curl_with_log` is calling `curl` but force verbose level to 3. This is a specific usage for module upload function (should be called **one time** only).
+**Note**: `curl_with_log` is calling `curl` but force verbose level to 3.
+This is a specific usage for [module upload function](#wiki-uploading-function) (should be called **one time** only).
 
 It's a good habit to always append `|| return` for error handling.
 
@@ -1188,18 +1189,18 @@ Remember that this is line oriented, if beginning tag and ending are not on the 
 Examples:
 ```sh
 LINE='... <a href="link1">Link number 1</a> <a href="javascript:;">Link number 2</a>'
-LINK1=$(echo "$LINE" | parse_tag a) || return               # 1st link returned
+LINK1=$(echo "$LINE" | parse_tag a) || return       # First link returned
 ```
 
 ```sh
 LINE='... <b></b> ...'
-CONTENT=$(echo "$LINE" | parse_tag b) || return             # error, return called
+CONTENT=$(echo "$LINE" | parse_tag b) || return     # Error: <b> content is empty
 ```
 
 ```sh
 # Nested elements: take the deepest one!
 WAIT_MSG='<span id="foo">Wait <span id="bar">30</span> seconds</span>'
-WAIT_TIME=$(echo "$WAIT_MSG" | parse_tag span) || return    # 30
+WAIT_TIME=$(echo "$WAIT_MSG" | parse_tag span) || return  # 30
 ```
 
 **Note**: `parse_tag b` is equivalent to `parse_tag . b` and `parse_tag b b`.
@@ -1240,7 +1241,7 @@ Quoting is handled according to HTML5 standard:
 Examples:
 ```sh
 IMG='<img href="http://foo.com/bar.jpg" alt="">'
-CONTENT=$(echo "$IMG" | parse_attr img alt) || return        # error, return called
+CONTENT=$(echo "$IMG" | parse_attr img alt) || return   # Error: 'alt' content is empty
 ```
 
 ```sh
