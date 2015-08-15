@@ -194,6 +194,7 @@ Module can return the following codes:
 - `$ERR_FATAL`: Unexpected result (upstream site updated, etc).
 - `$ERR_LINK_NEED_PERMISSIONS`: Authentication required (for example: anonymous users can't do remote upload).
 - `$ERR_LINK_TEMP_UNAVAILABLE`: Upload service seems temporarily unavailable from upstream.
+Note: This status does not affect *retry* number (see `-r/--max-retries` command line option).
 - `$ERR_SIZE_LIMIT_EXCEEDED`: Can't upload too big file (need permissions, probably need to be premium).
 - `$ERR_LOGIN_FAILED`: Correct login/password argument is required.
 - `$ERR_ASYNC_REQUEST`: Asynchronous remote upload started.
