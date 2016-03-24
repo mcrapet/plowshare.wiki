@@ -115,6 +115,7 @@ Module can return the following codes:
 - `$ERR_LINK_NEED_PERMISSIONS`: Link alive but requires some authentication (private or premium link).
 - `$ERR_LINK_DEAD`: Link is dead (we must be sure of that). Each download function should return this value at least one time.
 - `$ERR_SIZE_LIMIT_EXCEEDED`: Can't download link because file is too big (need permissions, probably need to be premium).
+- `$ERR_EXPIRED_SESSION`: When cache is used. See `storage_get`, `storage_set` and `storage_reset`.
 
 Additional error codes (returned by *plowdown* only, module download function **should not** return these):
 - `$ERR_NOMODULE`: No module available for provided link. Hoster is not supported yet!
@@ -199,6 +200,7 @@ timeout if specified (see `-t/--timeout` command line option).
 - `$ERR_SIZE_LIMIT_EXCEEDED`: Can't upload too big file (need permissions, probably need to be premium).
 - `$ERR_LOGIN_FAILED`: Correct login/password argument is required.
 - `$ERR_ASYNC_REQUEST`: Asynchronous remote upload started.
+- `$ERR_EXPIRED_SESSION`: When cache is used. See `storage_get`, `storage_set` and `storage_reset`.
 
 Additional error codes (returned by *plowup* only, module upload function **should not** return these):
 - `$ERR_NOMODULE`: Specified module does not exist or is not supported.
