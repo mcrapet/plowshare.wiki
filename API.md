@@ -10,7 +10,7 @@ This is just a list. Some functions are detailed on [[Modules]] wiki page.
 **Note**: All API calls are returning a comprehensive return value expect *'String manipulation'* and *'HTML helper functions'* family function. So, you can know if operation (or parsing) went wrong.
 Proper error handling is really easy with *plowshare*, just don't forget to append `'|| return'` to your command! Notice that `*_quiet` functions are silent and does not handle errors (will always return 0), use them only when required.
 
-## Public API (version 2)
+## Public API (version 3)
 
 HTTP requests:
 - `curl` : url ($1)
@@ -109,7 +109,7 @@ To keep module sources simple, there is no *minimum API version requirement* var
 
 ### Version 3 (2016.03.24)
 
-  - New error code `$ERR_EXPIRED_SESSION`, use in conjunction with storage API (see [commit](https://github.com/mcrapet/plowshare/commit/91157604d4a374175e6cba6cd0ed7893dc294319)).
+  - New error code `$ERR_EXPIRED_SESSION`, use in conjunction with storage API (see [commit](https://github.com/mcrapet/plowshare/commit/91157604d4a374175e6cba6cd0ed7893dc294319)). No additional API added.
 
 ### Version 2 (2015.01.04)
 
