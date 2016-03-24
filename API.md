@@ -109,7 +109,7 @@ To keep module sources simple, there is no *minimum API version requirement* var
 
 ### Version 3 (2016.03.24)
 
-  - New error code `$ERR_EXPIRED_SESSION`, use in conjunction with storage API (see https://github.com/mcrapet/plowshare/commit/91157604d4a374175e6cba6cd0ed7893dc294319).
+  - New error code `$ERR_EXPIRED_SESSION`, use in conjunction with storage API (see [commit](https://github.com/mcrapet/plowshare/commit/91157604d4a374175e6cba6cd0ed7893dc294319)).
 
 ### Version 2 (2015.01.04)
 
