@@ -98,7 +98,7 @@ Storage (module private file to save data):
 Miscellaneous:
 - `prompt_for_password` : terminal string entry (not echoed)
 - `md5`, `md5_file` : calculate MD5 hash (of $1 argument, string or file)
-- `sha1` : calculate SHA-1 hash (of $1 argument, string)
+- `sha1`, `sha1_file` : calculate SHA-1 hash (of $1 argument, string or file)
 - `random` : generate pseudo random sequences (numbers, strings)
 - `split_auth` : string ($1). Splits ($1) with colon separator character. Use it to parse `$AUTH` or `$AUTH_FREE`.
 
@@ -106,6 +106,10 @@ Miscellaneous:
 
 **Note**: Plowshare API is completely backward compatible.
 To keep module sources simple, there is no *minimum API version requirement* variable or scheme.
+
+### Version 4 (2016.04.13)
+
+  - Add `sha1_file` API (see [commit](https://github.com/mcrapet/plowshare/commit/ed25e5d96d349f5227f2e0a268725a89af66e435)).
 
 ### Version 3 (2016.03.24)
 
