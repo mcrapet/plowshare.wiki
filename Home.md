@@ -1,7 +1,7 @@
 Welcome to the plowshare wiki!
 
 Plowshare API:
-* [[API list|API]] (current version: 3)
+* [[API list|API]] (current version: 4)
 * [[New module documentation|Modules]]
 
 Donation:
