@@ -22,7 +22,7 @@ String manipulation:
 - `strip` : delete leading and trailing spaces
 - `lowercase`, `uppercase` : string(s) ($1..$n)
 - `first_line`, `last_line` and `nth_line` : it's grep
-- `delete_first_line`, `delete_last_line` : stdin (input buffer)
+- `delete_first_line`, `delete_last_line` : stdin (input buffer), n ($2, optional)
 
 Text parsing with regexp:
 - `match` and `matchi`
