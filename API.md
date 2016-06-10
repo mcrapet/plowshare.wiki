@@ -107,6 +107,10 @@ Miscellaneous:
 **Note**: Plowshare API is completely backward compatible.
 To keep module sources simple, there is no *minimum API version requirement* variable or scheme.
 
+### Version 5 (2016.06.10)
+
+  - Add second optional argument to `delete_last_line` API (see [commit](https://github.com/mcrapet/plowshare/commit/76ee1ba3150ad9a4da0abc1c4cd924c500eb96e0)).
+
 ### Version 4 (2016.04.13)
 
   - Add `sha1_file` API (see [commit](https://github.com/mcrapet/plowshare/commit/ed25e5d96d349f5227f2e0a268725a89af66e435)).
