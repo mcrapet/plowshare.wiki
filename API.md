@@ -10,7 +10,7 @@ This is just a list. Some functions are detailed on [[Modules]] wiki page.
 **Note**: All API calls are returning a comprehensive return value expect *'String manipulation'* and *'HTML helper functions'* family function. So, you can know if operation (or parsing) went wrong.
 Proper error handling is really easy with *plowshare*, just don't forget to append `'|| return'` to your command! Notice that `*_quiet` functions are silent and does not handle errors (will always return 0), use them only when required.
 
-## Public API (version 3)
+## Public API (version 5)
 
 HTTP requests:
 - `curl` : url ($1)
