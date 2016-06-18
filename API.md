@@ -28,6 +28,7 @@ Text parsing with regexp:
 - `match` and `matchi`
 - `match_remote_url` : string ($1), additional schemes ($2..$n, optional)
 - `parse`, `parse_quiet`, `parse_all`, `parse_all_quiet` : filter regexp ($1), match regexp ($2), offset ($3, optional). Input buffer through `stdin`.
+- `delete_filter_line` : text data (stdin), stop regexp ($1), offset ($2, optional, default 0), startline ($3, optional)
 
 File related:
 - `create_tempfile` : suffix ($1, optional)
