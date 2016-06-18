@@ -10,7 +10,7 @@ This is just a list. Some functions are detailed on [[Modules]] wiki page.
 **Note**: All API calls are returning a comprehensive return value expect *'String manipulation'* and *'HTML helper functions'* family function. So, you can know if operation (or parsing) went wrong.
 Proper error handling is really easy with *plowshare*, just don't forget to append `'|| return'` to your command! Notice that `*_quiet` functions are silent and does not handle errors (will always return 0), use them only when required.
 
-## Public API (version 5)
+## Public API (version 6)
 
 HTTP requests:
 - `curl` : url ($1)
@@ -28,7 +28,7 @@ Text parsing with regexp:
 - `match` and `matchi`
 - `match_remote_url` : string ($1), additional schemes ($2..$n, optional)
 - `parse`, `parse_quiet`, `parse_all`, `parse_all_quiet` : filter regexp ($1), match regexp ($2), offset ($3, optional). Input buffer through `stdin`.
-- `delete_filter_line` : text data (stdin), stop regexp ($1), offset ($2, optional, default 0), startline ($3, optional)
+- `delete_filter_line` : text data (stdin), stop regexp ($1), offset ($2, optional, default 0), startline ($3, optional, default 1)
 
 File related:
 - `create_tempfile` : suffix ($1, optional)
