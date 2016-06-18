@@ -107,15 +107,19 @@ Miscellaneous:
 **Note**: Plowshare API is completely backward compatible.
 To keep module sources simple, there is no *minimum API version requirement* variable or scheme.
 
-### Version 5 (2016.06.10)
+### Version 6 (2016.06.18)
+
+  - Add `delete_filter_line` API (see [commit](https://github.com/mcrapet/plowshare/commit/b8a437bc705c7c0b9501332b302d7e5c10dd5464)).
+
+### Version 5 (2016.06.10) [included in plowshare v2.1.5+]
 
   - Add second optional argument to `delete_last_line` API (see [commit](https://github.com/mcrapet/plowshare/commit/76ee1ba3150ad9a4da0abc1c4cd924c500eb96e0)).
 
-### Version 4 (2016.04.13)
+### Version 4 (2016.04.13) [included in plowshare v2.1.4+]
 
   - Add `sha1_file` API (see [commit](https://github.com/mcrapet/plowshare/commit/ed25e5d96d349f5227f2e0a268725a89af66e435)).
 
-### Version 3 (2016.03.24)
+### Version 3 (2016.03.24) [included in plowshare v2.1.3+]
 
   - New error code `$ERR_EXPIRED_SESSION`, use in conjunction with storage API (see [commit](https://github.com/mcrapet/plowshare/commit/91157604d4a374175e6cba6cd0ed7893dc294319)). No additional API added.
 
